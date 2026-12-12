@@ -10,6 +10,7 @@ Rules-Requires-Root: no
 Package: osmo-banc-4g
 Architecture: all
 Depends: ${misc:Depends}, bash
+Recommends: osmo-gtk, operator-tool-osmo-lte, operator-tool-osmo-epc
 Description: GSM bench module 4g: the 4G side of the bench and CSFB: srsRAN_4G + Open5GS
  A logical module of the GSM bench, taken out of osmo-operator. Its files are
  installed as they are into /opt/GSM/4g.

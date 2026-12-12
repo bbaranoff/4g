@@ -22,6 +22,14 @@ sudo apt install ./dist/osmo-banc-4g_*.deb
 From the [build](https://github.com/bbaranoff/build) module, for all the modules at once: `modules-install deb` (ready-made
 packages) or `modules-install source` (clones each module and builds its package here, as the PPA would).
 
+## The launcher
+
+The package also installs **`/usr/share/applications/osmo-lte.desktop`** (« 4G du banc », a click starts or stops the
+4G) and its icon **`/usr/share/icons/hicolor/scalable/apps/osmo-lte.svg`**, as osmo-operator's ISO had them in the dock.
+Every `Exec` runs commands of `/usr/bin`: `osmo-gtk-run` (package `osmo-gtk`, the bench window), `osmo-lte` and `osmo-epc`
+(this module's `tools/`, packages `operator-tool-osmo-lte`, `operator-tool-osmo-epc`). They are `Recommends` (a
+`Depends` would be circular); `TryExec=osmo-gtk-run` hides the entry when the window is not installed.
+
 ## State
 
 **First step of the split: the files, as they are, and their package.** Copied unchanged from osmo-operator at
@@ -65,7 +73,7 @@ To do: paths and dependencies on the other modules, real `Depends`, commands in 
 | `configs/srsran/sib.conf` | same path |
 | `configs/srsran/ue.conf` | same path |
 | `configs/srsran/user_db.csv` | same path |
-| `data/desktop/osmo-lte.desktop` | same path |
+| `data/desktop/osmo-lte.desktop` | same path; runs the commands of `/usr/bin` (osmo-gtk-run, osmo-lte, osmo-epc) |
 | `data/osmo-lte.svg` | same path |
 | `doc/README-lte.md` | same path |
 | `packaging/snapshot-lte-debs.sh` | same path |

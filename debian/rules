@@ -1,5 +1,6 @@
 #!/usr/bin/make -f
 # osmo-banc-4g: the tree of the module as is, into /opt/GSM/4g. Nothing to build.
+# Its launcher (osmo-lte.desktop) and its icon go to /usr/share/applications and the hicolor theme.
 DEST := debian/osmo-banc-4g/opt/GSM/4g
 
 %:
@@ -18,3 +19,6 @@ override_dh_fixperms:
 override_dh_auto_install:
 	install -d $(DEST)
 	tar --exclude=./debian --exclude=./dist --exclude=./.git --exclude=./.gitignore --exclude=./Makefile.deb -cf - . | tar -C $(DEST) -xf -
+	# the launcher and its icon (Icon=osmo-lte; the Exec lines run commands of /usr/bin)
+	install -D -m644 data/desktop/osmo-lte.desktop debian/osmo-banc-4g/usr/share/applications/osmo-lte.desktop
+	install -D -m644 data/osmo-lte.svg debian/osmo-banc-4g/usr/share/icons/hicolor/scalable/apps/osmo-lte.svg
